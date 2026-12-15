@@ -1,11 +1,11 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
-@section('title', 'Pertemuan 11 - Authentication & Authorization')
-@section('heading', 'Pertemuan 11: Authentication, Session & Middleware Role')
+@section('title', 'Pertemuan 11 - Login Sistem')
+@section('heading', 'Pertemuan 11: Login & Role Access Control')
 
 @section('content')
-<section class="row">
-    <div class="col-12">
+<section class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-5">
         @if (session('success'))
             <div class="alert alert-success alert-dismissible fade show" role="alert">
                 <i class="bi bi-check-circle-fill me-2"></i>{{ session('success') }}
@@ -29,94 +29,36 @@
                 </ul>
             </div>
         @endif
-    </div>
 
-    <div class="col-12 col-lg-6">
-        <div class="card">
-            <div class="card-header">
-                <h4 class="card-title"><i class="bi bi-key-fill text-primary me-2"></i>Login & Session (Authentication)</h4>
-            </div>
-            <div class="card-body">
-                @guest
-                    <form action="/pertemuan-11/login" method="POST">
-                        @csrf
-                        <div class="mb-3">
-                            <label class="form-label">Email</label>
-                            <input type="email" name="email" class="form-control" value="{{ old('email') }}" placeholder="admin@gmail.com atau user@gmail.com" required>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Password</label>
-                            <input type="password" name="password" class="form-control" placeholder="12345678" required>
-                        </div>
-                        <button type="submit" class="btn btn-primary w-100">Login</button>
-                    </form>
-                    <hr>
-                    <small class="text-muted d-block"><strong>Akun Demo Seeder:</strong></small>
-                    <small class="text-muted d-block">• Admin: <code>admin@gmail.com</code> | Pass: <code>12345678</code></small>
-                    <small class="text-muted d-block">• User: <code>user@gmail.com</code> | Pass: <code>12345678</code></small>
-                @else
-                    <div class="alert alert-light-success color-success">
-                        <h6 class="mb-1">Status: Sedang Login (Session Aktif)</h6>
-                        <p class="mb-1"><strong>Nama:</strong> {{ Auth::user()->name }}</p>
-                        <p class="mb-1"><strong>Email:</strong> {{ Auth::user()->email }}</p>
-                        <p class="mb-0"><strong>Role:</strong> <span class="badge bg-primary text-uppercase">{{ Auth::user()->role }}</span></p>
-                    </div>
-                    <form action="/pertemuan-11/logout" method="POST">
-                        @csrf
-                        <button type="submit" class="btn btn-danger w-100">Logout & Hapus Session</button>
-                    </form>
-                @endguest
-            </div>
-        </div>
-    </div>
-
-    <div class="col-12 col-lg-6">
-        <div class="card">
-            <div class="card-header">
-                <h4 class="card-title"><i class="bi bi-shield-lock-fill text-success me-2"></i>Uji Middleware & Role (Authorization)</h4>
-            </div>
-            <div class="card-body">
-                <p>Klik tombol di bawah untuk menguji pembatasan hak akses berdasarkan <strong>Middleware <code>auth</code></strong> dan <strong><code>role</code></strong>:</p>
-                
-                <div class="d-grid gap-2 mb-3">
-                    <a href="/pertemuan-11/halaman-admin" class="btn btn-outline-primary">
-                        <i class="bi bi-person-badge me-1"></i> Akses Halaman Khusus ADMIN
-                    </a>
-                    <a href="/pertemuan-11/halaman-user" class="btn btn-outline-success">
-                        <i class="bi bi-person me-1"></i> Akses Halaman Khusus USER
-                    </a>
+        <div class="card shadow-sm">
+            <div class="card-header text-center pb-0">
+                <div class="mb-2">
+                    <span class="badge bg-light-primary text-primary px-3 py-2">Authentication & Middleware</span>
                 </div>
-
-                <div class="alert alert-light-secondary mb-0">
-                    <small>
-                        <strong>Cara Kerja:</strong><br>
-                        1. Jika belum login, klik salah satu tombol akan otomatis diarahkan kembali oleh middleware <code>auth</code>.<br>
-                        2. Jika login sebagai <strong>Admin</strong>, tombol Admin berhasil diakses sedangkan tombol User akan ditolak middleware <code>role:user</code> (begitu sebaliknya).
-                    </small>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-12">
-        <div class="card">
-            <div class="card-header">
-                <h4 class="card-title"><i class="bi bi-book-half text-info me-2"></i>Ringkasan Teori Pertemuan 11</h4>
+                <h4 class="card-title">Silakan Login ke Sistem</h4>
+                <p class="text-muted small">Hak akses halaman akan menyesuaikan role akun Anda.</p>
             </div>
             <div class="card-body">
-                <div class="row">
-                    <div class="col-md-4">
-                        <h6>1. Authentication & Authorization</h6>
-                        <p class="text-muted small"><strong>Authentication</strong> memverifikasi identitas user (login), sedangkan <strong>Authorization</strong> menentukan hak akses fitur setelah user terautentikasi.</p>
+                <form action="/pertemuan-11/login" method="POST">
+                    @csrf
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" class="form-control" value="{{ old('email') }}" placeholder="Masukkan email..." required>
                     </div>
-                    <div class="col-md-4">
-                        <h6>2. Login & Session</h6>
-                        <p class="text-muted small">Menggunakan <code>Auth::attempt()</code> untuk validasi kredensial, <code>$request->session()->regenerate()</code> untuk keamanan sesi, dan <code>Auth::logout()</code> untuk mengakhiri sesi.</p>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-control" placeholder="Masukkan password..." required>
                     </div>
-                    <div class="col-md-4">
-                        <h6>3. Middleware & Role</h6>
-                        <p class="text-muted small">Middleware <code>CheckRole</code> menyaring request HTTP sebelum masuk ke route tujuan berdasarkan kolom <code>role</code> pada tabel <code>users</code>.</p>
-                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2">
+                        <i class="bi bi-box-arrow-in-right me-1"></i> Masuk (Login)
+                    </button>
+                </form>
+
+                <hr class="my-4">
+                <div class="bg-light p-3 rounded">
+                    <small class="fw-bold d-block mb-1 text-dark">Akun Uji Coba Hak Akses:</small>
+                    <small class="d-block text-muted">1. <strong>Admin</strong> (Akses Dashboard + Data User):<br><code>admin@gmail.com</code> | Pass: <code>12345678</code></small>
+                    <small class="d-block text-muted mt-2">2. <strong>User</strong> (Hanya Akses Dashboard):<br><code>user@gmail.com</code> | Pass: <code>12345678</code></small>
                 </div>
             </div>
         </div>

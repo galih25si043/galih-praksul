@@ -9,10 +9,14 @@ use Symfony\Component\HttpFoundation\Response;
 
 class CheckRole
 {
-    public function handle(Request $request, Closure $next, string $role): Response
+    public function handle(Request $request, Closure $next, string$role): Response
     {
-        if (!Auth::check() || Auth::user()->role !== $role) {
-            return redirect('/pertemuan-11')->with('error', 'Akses Ditolak (403)! Halaman tersebut hanya untuk role: ' . strtoupper($role));
+        if (!Auth::check()) {
+            return redirect('/pertemuan-11')->with('error', 'Silakan login terlebih dahulu untuk mengakses halaman tersebut.');
+        }
+
+        if (Auth::user()->role !== $role) {
+            return redirect('/')->with('error', 'Akses Ditolak (403)! Halaman Data User hanya dapat diakses oleh role ADMIN.');
         }
 
         return $next($request);

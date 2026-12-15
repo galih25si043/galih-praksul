@@ -1,6 +1,49 @@
 @extends('layouts.app')
 
 @section('content')
+<div class="row mb-3">
+    <div class="col-12">
+        @if (session('success'))
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>{{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        @if (session('error'))
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-shield-exclamation me-2"></i>{{ session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        <div class="card mb-0">
+            <div class="card-body py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                @auth
+                    <div>
+                        <span class="text-muted small">Status Login:</span>
+                        <strong class="ms-1">{{ Auth::user()->name }}</strong>
+                        <span class="badge {{ Auth::user()->role === 'admin' ? 'bg-success' : 'bg-primary' }} text-uppercase ms-1">{{ Auth::user()->role }}</span>
+                        <span class="text-muted small ms-2">
+                            ({{ Auth::user()->role === 'admin' ? 'Menu Data User aktif di sidebar kiri' : 'Akses terbatas hanya halaman Dashboard' }})
+                        </span>
+                    </div>
+                    <form action="/pertemuan-11/logout" method="POST" class="m-0">
+                        @csrf
+                        <button type="submit" class="btn btn-sm btn-danger">
+                            <i class="bi bi-box-arrow-right me-1"></i> Logout
+                        </button>
+                    </form>
+                @else
+                    <div>
+                        <span class="text-muted small">Anda belum login (Mode Pengunjung). Silakan login melalui menu <strong>Pertemuan 11</strong> untuk menguji hak akses Admin vs User.</span>
+                    </div>
+                    <a href="/pertemuan-11" class="btn btn-sm btn-primary">Login Sekarang</a>
+                @endauth
+            </div>
+        </div>
+    </div>
+</div>
 
                 <section class="row">
                     <div class="col-12 col-lg-9">
@@ -206,13 +249,14 @@
                             <div class="card-body py-4 px-5">
                                 <div class="d-flex align-items-center">
                                     <div class="avatar avatar-xl">
-                                        <img src="{{ asset('template/assets/images/faces/1.jpg') }}" alt="Face 1">
-                                    </div>
-                                    <div class="ms-3 name">
-                                        <h5 class="font-bold">John Duck</h5>
-                                        <h6 class="text-muted mb-0">@johnducky</h6>
-                                    </div>
-                                </div>
+                        <img src="{{ (Auth::check() && Auth::user()->avatar) ? asset('storage/' . Auth::user()->avatar) : asset('template/assets/images/faces/1.jpg') }}"
+                             alt="Face 1"
+                             style="object-fit: cover;">
+                    </div>
+                    <div class="ms-3 name">
+                        <h5 class="font-bold">{{ Auth::check() ? Auth::user()->name : 'Guest User' }}</h5>
+                        <h6 class="text-muted mb-0">{{ Auth::check() ? Auth::user()->email : '@guest' }}</h6>
+                    </div></div>
                             </div>
                         </div>
                         <div class="card">

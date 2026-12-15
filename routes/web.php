@@ -1,6 +1,7 @@
-﻿<?php
+<?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\UploadController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -12,11 +13,11 @@ Route::get('/pertemuan-11', [AuthController::class, 'showLogin'])->name('login')
 Route::post('/pertemuan-11/login', [AuthController::class, 'login']);
 Route::post('/pertemuan-11/logout', [AuthController::class, 'logout']);
 
-// Route yang dilindungi Middleware auth & role
-Route::get('/pertemuan-11/halaman-admin', function () {
-    return back()->with('success', 'Berhasil masuk ke Halaman Khusus ADMIN! Middleware role:admin mengizinkan akses Anda.');
-})->middleware(['auth', 'role:admin']);
+// Halaman khusus Admin (dilindungi middleware auth & role:admin)
+Route::get('/data-user', [AuthController::class, 'dataUser'])->middleware(['auth', 'role:admin']);
 
-Route::get('/pertemuan-11/halaman-user', function () {
-    return back()->with('success', 'Berhasil masuk ke Halaman Khusus USER! Middleware role:user mengizinkan akses Anda.');
-})->middleware(['auth', 'role:user']);
+// Pertemuan 13: Upload Files (Single & Multiple)
+Route::get('/pertemuan-13', [UploadController::class, 'index']);
+Route::post('/pertemuan-13/avatar', [UploadController::class, 'updateAvatar']);
+Route::post('/pertemuan-13/products', [UploadController::class, 'storeProduct']);
+Route::delete('/pertemuan-13/products/{product}', [UploadController::class, 'destroyProduct']);
